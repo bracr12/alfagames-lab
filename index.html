@@ -1,1 +1,481 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="styles.css"><title>AlfaGames</title></head><body><header><b>🎮 AlfaGames</b><span>⭐ <i id="xp">0</i> XP</span><button id="voice">🔊</button></header><main><section id="welcome" class="hero"><div><small>APRENDER BRINCANDO</small><h1>Uma aventura em cada matéria.</h1><p>Jogos educativos do 1º ano com desafios, níveis, medalhas e acompanhamento familiar.</p><input id="name" placeholder="Nome da criança"><button id="enter">Começar</button></div><img src="recursos.jpg"></section><section id="portal" class="hide"><div class="top"><div><h2>Olá, <span id="hello"></span>!</h2><p>Escolha uma disciplina.</p></div><button id="parents">📊 Pais</button></div><div class="subjects"><button id="science"><img src="recursos.jpg"><b>🔬 Ciências</b><span>Disponível agora</span></button><button disabled><b>🧮 Matemática</b><span>Em preparação</span></button><button disabled><b>📚 Português</b><span>Em preparação</span></button><button disabled><b>🌍 Cambridge English</b><span>Em preparação</span></button></div><div id="scienceHub" class="hide"><div class="top"><h2>Mundos de Ciências</h2><div id="levels"><button>Fácil</button><button>Médio</button><button>Desafio</button></div></div><div id="worlds" class="worlds"></div><h2>Medalhas</h2><div id="medals"></div></div></section><section id="game" class="card hide"><button id="back">← Voltar</button><div id="progress"></div><img id="gameimg"><h2 id="question"></h2><div id="options"></div><p id="feedback"></p></section><section id="dashboard" class="card hide"><button id="dashBack">← Voltar</button><h2>📊 Painel dos pais</h2><p>PIN inicial: <b>1234</b></p><input id="pin" type="password" placeholder="PIN"><button id="unlock">Abrir</button><div id="report" class="hide"></div></section></main><footer>AlfaGames • progresso salvo neste navegador</footer><script src="app.js"></script></body></html>
+<!doctype html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="theme-color"
+        content="#1769e0"
+    >
+
+    <meta
+        name="description"
+        content="Jogos educativos para o 1º ano do Ensino Fundamental."
+    >
+
+    <link
+        rel="stylesheet"
+        href="styles.css"
+    >
+
+    <title>AlfaGames</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+
+    <header>
+        <b>🎮 AlfaGames</b>
+
+        <span>
+            ⭐ <i id="xp">0</i> XP
+        </span>
+
+        <button
+            id="voice"
+            type="button"
+            aria-label="Ativar ou desativar o áudio"
+            title="Ativar ou desativar o áudio"
+        >
+            🔊
+        </button>
+    </header>
+
+
+    <main>
+
+        <!-- Tela de boas-vindas -->
+
+        <section
+            id="welcome"
+            class="hero"
+        >
+
+            <div>
+                <small>APRENDER BRINCANDO</small>
+
+                <h1>Uma aventura em cada matéria.</h1>
+
+                <p>
+                    Jogos educativos do 1º ano com desafios, níveis,
+                    medalhas e acompanhamento familiar.
+                </p>
+
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Nome da criança"
+                    maxlength="30"
+                    autocomplete="off"
+                    aria-label="Nome da criança"
+                >
+
+                <button
+                    id="enter"
+                    type="button"
+                >
+                    Começar
+                </button>
+            </div>
+
+            <img
+                src="recursos.jpg"
+                alt="Ilustração educativa relacionada às Ciências"
+            >
+
+        </section>
+
+
+        <!-- Portal principal -->
+
+        <section
+            id="portal"
+            class="hide"
+        >
+
+            <div class="top">
+
+                <div>
+                    <h2>
+                        Olá, <span id="hello"></span>!
+                    </h2>
+
+                    <p>
+                        Escolha uma disciplina.
+                    </p>
+                </div>
+
+                <button
+                    id="parents"
+                    type="button"
+                >
+                    📊 Pais
+                </button>
+
+            </div>
+
+
+            <!-- Disciplinas -->
+
+            <div class="subjects">
+
+                <button
+                    id="science"
+                    type="button"
+                >
+                    <img
+                        src="recursos.jpg"
+                        alt="Ilustração da disciplina de Ciências"
+                    >
+
+                    <b>🔬 Ciências</b>
+
+                    <span>Disponível agora</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    disabled
+                >
+                    <b>🧮 Matemática</b>
+
+                    <span>Em preparação</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    disabled
+                >
+                    <b>📚 Português</b>
+
+                    <span>Em preparação</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    disabled
+                >
+                    <b>🌍 Cambridge English</b>
+
+                    <span>Em preparação</span>
+                </button>
+
+            </div>
+
+
+            <!-- Área de Ciências -->
+
+            <div
+                id="scienceHub"
+                class="hide"
+            >
+
+                <div class="top">
+
+                    <h2>Mundos de Ciências</h2>
+
+                    <div id="levels">
+
+                        <button type="button">
+                            Fácil
+                        </button>
+
+                        <button type="button">
+                            Médio
+                        </button>
+
+                        <button type="button">
+                            Desafio
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Os mundos são criados pelo app.js -->
+
+                <div
+                    id="worlds"
+                    class="worlds"
+                ></div>
+
+
+                <!-- Laboratório de desafios -->
+
+                <section
+                    id="challengeLab"
+                    class="challenge-section"
+                >
+
+                    <div class="challenge-heading">
+
+                        <div>
+                            <span class="challenge-label">
+                                NOVA ÁREA
+                            </span>
+
+                            <h2>
+                                🏆 Laboratório de Desafios
+                            </h2>
+
+                            <p>
+                                Pratique os conteúdos de Ciências com
+                                jogos e atividades especiais.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="worlds challenge-worlds">
+
+                        <!-- Card do caça-palavras -->
+
+                        <button
+                            type="button"
+                            class="world challenge-card"
+                            onclick="window.location.href='caca-palavras-ciencia-v2.html'"
+                            aria-label="Abrir o caça-palavras de Ciências"
+                        >
+
+                            sentidos.jpg
+
+                            <div class="challenge-content">
+
+                                <span class="challenge-tag">
+                                    NOVO DESAFIO
+                                </span>
+
+                                <b>
+                                    🔠 Caça-palavras científico
+                                </b>
+
+                                <p>
+                                    Encontre palavras relacionadas aos
+                                    materiais, recursos naturais, corpo humano,
+                                    sentidos, reciclagem e saúde.
+                                </p>
+
+                                <span class="challenge-action">
+                                    Jogar agora →
+                                </span>
+
+                            </div>
+
+                        </button>
+
+
+                        <!-- Card reservado para o jogo da memória -->
+
+                        <button
+                            type="button"
+                            class="world challenge-card coming-soon"
+                            disabled
+                        >
+
+                            <div class="challenge-placeholder">
+                                🃏
+                            </div>
+
+                            <div class="challenge-content">
+
+                                <span class="challenge-tag preparing">
+                                    EM PREPARAÇÃO
+                                </span>
+
+                                <b>
+                                    Jogo da memória
+                                </b>
+
+                                <p>
+                                    Forme pares entre órgãos, sentidos,
+                                    objetos, materiais e hábitos de saúde.
+                                </p>
+
+                            </div>
+
+                        </button>
+
+
+                        <!-- Card reservado para o puzzle -->
+
+                        <button
+                            type="button"
+                            class="world challenge-card coming-soon"
+                            disabled
+                        >
+
+                            <div class="challenge-placeholder">
+                                🧩
+                            </div>
+
+                            <div class="challenge-content">
+
+                                <span class="challenge-tag preparing">
+                                    EM PREPARAÇÃO
+                                </span>
+
+                                <b>
+                                    Quebra-cabeça
+                                </b>
+
+                                <p>
+                                    Monte imagens relacionadas aos conteúdos
+                                    estudados nos mundos de Ciências.
+                                </p>
+
+                            </div>
+
+                        </button>
+
+
+                        <!-- Card reservado para desenho -->
+
+                        <button
+                            type="button"
+                            class="world challenge-card coming-soon"
+                            disabled
+                        >
+
+                            <div class="challenge-placeholder">
+                                🎨
+                            </div>
+
+                            <div class="challenge-content">
+
+                                <span class="challenge-tag preparing">
+                                    EM PREPARAÇÃO
+                                </span>
+
+                                <b>
+                                    Estúdio de desenho
+                                </b>
+
+                                <p>
+                                    Desenhe atitudes sustentáveis, hábitos
+                                    saudáveis e elementos da natureza.
+                                </p>
+
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Medalhas -->
+
+                <h2>Medalhas</h2>
+
+                <div id="medals"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tela do jogo de perguntas -->
+
+        <section
+            id="game"
+            class="card hide"
+        >
+
+            <button
+                id="back"
+                type="button"
+            >
+                ← Voltar
+            </button>
+
+            <div id="progress"></div>
+
+            <img
+                id="gameimg"
+                alt="Ilustração relacionada à pergunta"
+            >
+
+            <h2 id="question"></h2>
+
+            <div id="options"></div>
+
+            <p
+                id="feedback"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- Painel dos responsáveis -->
+
+        <section
+            id="dashboard"
+            class="card hide"
+        >
+
+            <button
+                id="dashBack"
+                type="button"
+            >
+                ← Voltar
+            </button>
+
+            <h2>
+                📊 Painel dos pais
+            </h2>
+
+            <p>
+                PIN inicial: <b>1234</b>
+            </p>
+
+            <input
+                id="pin"
+                type="password"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="PIN"
+                aria-label="PIN do painel dos pais"
+            >
+
+            <button
+                id="unlock"
+                type="button"
+            >
+                Abrir
+            </button>
+
+            <div
+                id="report"
+                class="hide"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        AlfaGames • progresso salvo neste navegador
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
